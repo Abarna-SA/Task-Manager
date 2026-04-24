@@ -12,7 +12,11 @@
   <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?logo=docker&logoColor=white" alt="Docker" />
   <img src="https://img.shields.io/badge/pnpm-9.0.0-F69220?logo=pnpm&logoColor=white" alt="pnpm" />
   <img src="https://img.shields.io/badge/Turborepo-2.0-EF4444?logo=turborepo&logoColor=white" alt="Turborepo" />
-  <img src="https://img.shields.io/badge/Live_Demo-Render.com-46E3B7?logo=render&logoColor=white" alt="Live Demo" />
+  <a href="https://task-manager-web-urze.onrender.com/login"><img src="https://img.shields.io/badge/Live_Demo-Render.com-46E3B7?logo=render&logoColor=white" alt="Live Demo" /></a>
+</p>
+
+<p align="center">
+  🚀 <strong>Live Application:</strong> <a href="https://task-manager-web-urze.onrender.com/login">task-manager-web-urze.onrender.com</a>
 </p>
 
 <!-- Add screenshot here -->
