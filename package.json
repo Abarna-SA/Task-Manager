@@ -1,0 +1,23 @@
+{
+  "name": "task-manager",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "db:migrate": "pnpm --filter @task-manager/db exec prisma migrate dev",
+    "db:generate": "pnpm --filter @task-manager/db exec prisma generate",
+    "db:studio": "pnpm --filter @task-manager/db exec prisma studio",
+    "db:push": "pnpm --filter @task-manager/db exec prisma db push",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down -v",
+    "docker:logs": "docker compose logs -f"
+  },
+  "devDependencies": {
+    "turbo": "^2.0.0"
+  },
+  "packageManager": "pnpm@9.0.0"
+}

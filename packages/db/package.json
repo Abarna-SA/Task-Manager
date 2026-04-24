@@ -1,0 +1,22 @@
+{
+  "name": "@task-manager/db",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "generate":       "prisma generate",
+    "migrate":        "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
+    "studio":         "prisma studio",
+    "push":           "prisma db push",
+    "seed":           "node --import tsx/esm prisma/seed.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.15.0",
+    "bcryptjs": "^2.4.3",
+    "prisma": "^5.15.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "tsx":    "^4.15.0"
+  }
+}

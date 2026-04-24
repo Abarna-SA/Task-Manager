@@ -1,0 +1,130 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# Task Manager — .gitignore
+# Public repo: shows structure, hides implementation + secrets
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+# ─── CATEGORY 1 — Secrets & Environment ──────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.env
+!.env.example
+
+
+# ─── CATEGORY 1 — Build Outputs ──────────────────────────────────────────────
+apps/web/.next/
+apps/api/dist/
+apps/web/tsconfig.tsbuildinfo
+apps/api/tsconfig.tsbuildinfo
+.turbo/
+
+
+# ─── CATEGORY 1 — Dependencies ───────────────────────────────────────────────
+node_modules/
+apps/web/node_modules/
+apps/api/node_modules/
+packages/db/node_modules/
+
+
+# ─── CATEGORY 1 — OS & Editor Junk ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.log
+*.log.*
+.vscode/
+.idea/
+*.swp
+*.swo
+
+
+# ─── CATEGORY 1 — Test & Coverage ────────────────────────────────────────────
+coverage/
+.nyc_output/
+*.test-results/
+
+
+# ─── CATEGORY 2 — Internal Agent Rules (Private) ─────────────────────────────
+.agents/
+
+
+# ─── CATEGORY 2 — Internal Docs (Private) ────────────────────────────────────
+Docs/
+
+
+# ─── CATEGORY 2 — Master Prompt (Private Architecture Blueprint) ──────────────
+master-prompt.md
+
+
+# ─── CATEGORY 2 — Prisma Generated Client ────────────────────────────────────
+packages/db/node_modules/@prisma/
+packages/db/prisma/migrations/migration_lock.toml
+
+
+# ─── CATEGORY 3 — Core Architecture Files (Protected) ────────────────────────
+
+# API entry point — reveals full route registration
+apps/api/src/index.ts
+
+# Environment bindings — reveals infrastructure config
+apps/api/src/env.ts
+
+# Shared infrastructure — JWT, token logic
+apps/api/src/shared/infrastructure/
+
+# Shared middleware — auth, rbac, tenant logic
+apps/api/src/shared/middleware/
+
+# Shared error definitions
+apps/api/src/shared/errors/
+
+# Shared utility functions
+apps/api/src/shared/utils/
+
+# Shared types — reveals full domain model
+apps/api/src/shared/types/
+
+# Audit service — internal tracking logic
+apps/api/src/shared/audit/
+
+# Database client config
+apps/api/src/shared/db/
+
+# All feature service files — core business logic
+apps/api/src/features/auth/auth.service.ts
+apps/api/src/features/auth/auth.handlers.ts
+apps/api/src/features/org/org.service.ts
+apps/api/src/features/org/org.handlers.ts
+apps/api/src/features/tasks/tasks.service.ts
+apps/api/src/features/tasks/tasks.handlers.ts
+apps/api/src/features/tasks/tasks.policy.ts
+
+# Validators — reveals full data model and validation rules
+apps/api/src/features/auth/auth.validators.ts
+apps/api/src/features/org/org.validators.ts
+apps/api/src/features/tasks/tasks.validators.ts
+
+# Types — reveals full domain model per feature
+apps/api/src/features/**/*.types.ts
+
+# Prisma schema — reveals full DB design
+packages/db/prisma/schema.prisma
+
+# Migrations — reveals full DB history and evolution
+packages/db/prisma/migrations/
+
+# DB functions, policies, seeds — internal DB logic
+packages/db/prisma/functions/
+packages/db/prisma/policies/
+packages/db/prisma/seeds/
+packages/db/prisma/types/
+
+# Seed runner
+packages/db/prisma/seed.ts
+
+# Web lib — API client reveals endpoint structure and auth flow
+apps/web/src/lib/
+
+# Web dashboard shell components — reveals UX architecture
+apps/web/src/app/dashboard/_components/AppShell.tsx
+apps/web/src/app/dashboard/_components/CmdPalette.tsx

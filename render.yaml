@@ -1,0 +1,47 @@
+## Render Blueprint — deploys API (Web Service) + Web (Web Service) in one click
+## Docs: https://render.com/docs/blueprint-spec
+
+services:
+  # ── API — Hono.js Node.js backend ─────────────────────────────────────────
+  - type: web
+    name: task-manager-api
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: .
+    buildCommand: "NODE_ENV=development pnpm install --frozen-lockfile && pnpm --filter @task-manager/db generate && pnpm --filter @task-manager/api build"
+    startCommand: "node apps/api/dist/index.js"
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: DATABASE_URL
+        sync: false          # paste from Supabase dashboard
+      - key: DIRECT_URL
+        sync: false          # paste from Supabase dashboard
+      - key: JWT_SECRET
+        generateValue: true  # Render auto-generates a secure random value
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: FRONTEND_URL
+        sync: false          # set after web service is created: https://task-manager-web.onrender.com
+
+  # ── Web — Next.js frontend ──────────────────────────────────────────────────
+  - type: web
+    name: task-manager-web
+    runtime: node
+    region: oregon
+    plan: free
+    rootDir: .
+    buildCommand: "NODE_ENV=development pnpm install --frozen-lockfile && pnpm --filter @task-manager/web build && cp -r apps/web/.next/static apps/web/.next/standalone/apps/web/.next/static && cp -r apps/web/public apps/web/.next/standalone/apps/web/public 2>/dev/null || true"
+    startCommand: "HOSTNAME=0.0.0.0 node apps/web/.next/standalone/apps/web/server.js"
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "3000"
+      - key: NEXT_PUBLIC_API_URL
+        sync: false          # set to: https://task-manager-api.onrender.com
